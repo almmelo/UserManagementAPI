@@ -1,0 +1,38 @@
+@UserManagementAPI_HostAddress = http://localhost:5139
+
+#@UserManagementAPI_HostAddress = https://localhost:7229
+
+#Objetivo: Listar todos os usuários.
+GET {{UserManagementAPI_HostAddress}}/api/users
+
+Accept: application/json
+
+###
+#Objetivo: Buscar usuário específico por ID.
+
+GET {{UserManagementAPI_HostAddress}}/api/users/2
+
+
+###
+#Objetivo: Criar novo usuário.
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Maria",
+  "email": "maria@email.com"
+}
+###
+#Objetivo: Atualizar usuário existente.
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json  
+
+{
+  "name": "Albert Silva",
+  "email": "albert.silva@email.com"
+}
+###
+#Objetivo: Deletar usuário por ID.
+DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
