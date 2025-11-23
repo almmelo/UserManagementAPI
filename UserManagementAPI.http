@@ -1,28 +1,50 @@
 @UserManagementAPI_HostAddress = http://localhost:5139
 #@UserManagementAPI_HostAddress = https://localhost:7229
 
-### Objetivo: Listar todos os usuários (sem paginação)
+# Token válido configurado no middleware
+@ValidToken = Bearer mysecrettoken
+# Token inválido para teste
+@InvalidToken = Bearer wrongtoken
+
+###
+# Teste 1: Listar todos os usuários (token válido)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{ValidToken}}
+Accept: application/json
+
+###
+# Teste 2: Listar todos os usuários (token inválido → deve retornar 401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{InvalidToken}}
+Accept: application/json
+
+###
+# Teste 3: Listar todos os usuários (sem token → deve retornar 401)
 GET {{UserManagementAPI_HostAddress}}/api/users
 Accept: application/json
 
 ###
-# Objetivo: Listar usuários com paginação (2 por página)
+# Teste 4: Listar usuários com paginação (2 por página)
 GET {{UserManagementAPI_HostAddress}}/api/users?page=1&pageSize=2
+Authorization: {{ValidToken}}
 Accept: application/json
 
 ###
-# Objetivo: Buscar usuário específico por ID existente
+# Teste 5: Buscar usuário específico por ID existente
 GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{ValidToken}}
 Accept: application/json
 
 ###
-# Objetivo: Buscar usuário inexistente
+# Teste 6: Buscar usuário inexistente (deve retornar 404)
 GET {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: {{ValidToken}}
 Accept: application/json
 
 ###
-# Objetivo: Criar novo usuário válido
+# Teste 7: Criar novo usuário válido
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -31,8 +53,9 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Criar usuário com nome vazio (deve falhar)
+# Teste 8: Criar usuário com nome vazio (deve falhar com 400)
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -41,8 +64,9 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Criar usuário com email inválido (deve falhar)
+# Teste 9: Criar usuário com email inválido (deve falhar com 400)
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -51,8 +75,20 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Atualizar usuário existente
+# Teste 10: Criar usuário com email duplicado (deve falhar com 400 pelo RegrasNegociosMiddleware)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Maria Clone",
+  "email": "maria@email.com"
+}
+
+###
+# Teste 11: Atualizar usuário existente
 PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -61,8 +97,9 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Atualizar usuário inexistente
+# Teste 12: Atualizar usuário inexistente (deve retornar 404)
 PUT {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -71,8 +108,9 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Atualizar usuário com email inválido
+# Teste 13: Atualizar usuário com email inválido (deve falhar com 400)
 PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{ValidToken}}
 Content-Type: application/json
 
 {
@@ -81,11 +119,24 @@ Content-Type: application/json
 }
 
 ###
-# Objetivo: Deletar usuário existente
+# Teste 14: Atualizar usuário com email duplicado (deve falhar com 400 pelo RegrasNegociosMiddleware)
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Duplicado",
+  "email": "maria@email.com"
+}
+
+###
+# Teste 15: Deletar usuário existente
 DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{ValidToken}}
 Accept: application/json
 
 ###
-# Objetivo: Deletar usuário inexistente
+# Teste 16: Deletar usuário inexistente (deve retornar 404)
 DELETE {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: {{ValidToken}}
 Accept: application/json
