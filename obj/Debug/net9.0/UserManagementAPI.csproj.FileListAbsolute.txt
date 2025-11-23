@@ -32,3 +32,4 @@ C:\Sistemas\Repos\UserManagementAPI\obj\Debug\net9.0\refint\UserManagementAPI.dl
 C:\Sistemas\Repos\UserManagementAPI\obj\Debug\net9.0\UserManagementAPI.pdb
 C:\Sistemas\Repos\UserManagementAPI\obj\Debug\net9.0\UserManagementAPI.genruntimeconfig.cache
 C:\Sistemas\Repos\UserManagementAPI\obj\Debug\net9.0\ref\UserManagementAPI.dll
+C:\Sistemas\Repos\UserManagementAPI\obj\Debug\net9.0\UserManagementAPI.sourcelink.json

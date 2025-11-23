@@ -1,21 +1,27 @@
 @UserManagementAPI_HostAddress = http://localhost:5139
-
 #@UserManagementAPI_HostAddress = https://localhost:7229
 
-#Objetivo: Listar todos os usuários.
+### Objetivo: Listar todos os usuários (sem paginação)
 GET {{UserManagementAPI_HostAddress}}/api/users
-
 Accept: application/json
 
 ###
-#Objetivo: Buscar usuário específico por ID.
-
-GET {{UserManagementAPI_HostAddress}}/api/users/2
-
+# Objetivo: Listar usuários com paginação (2 por página)
+GET {{UserManagementAPI_HostAddress}}/api/users?page=1&pageSize=2
+Accept: application/json
 
 ###
-#Objetivo: Criar novo usuário.
+# Objetivo: Buscar usuário específico por ID existente
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
 
+###
+# Objetivo: Buscar usuário inexistente
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Accept: application/json
+
+###
+# Objetivo: Criar novo usuário válido
 POST {{UserManagementAPI_HostAddress}}/api/users
 Content-Type: application/json
 
@@ -23,16 +29,63 @@ Content-Type: application/json
   "name": "Maria",
   "email": "maria@email.com"
 }
+
 ###
-#Objetivo: Atualizar usuário existente.
+# Objetivo: Criar usuário com nome vazio (deve falhar)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "bob@email.com"
+}
+
+###
+# Objetivo: Criar usuário com email inválido (deve falhar)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Carlos",
+  "email": "carlos.com"
+}
+
+###
+# Objetivo: Atualizar usuário existente
 PUT {{UserManagementAPI_HostAddress}}/api/users/1
-Content-Type: application/json  
+Content-Type: application/json
 
 {
   "name": "Albert Silva",
   "email": "albert.silva@email.com"
 }
+
 ###
-#Objetivo: Deletar usuário por ID.
+# Objetivo: Atualizar usuário inexistente
+PUT {{UserManagementAPI_HostAddress}}/api/users/999
+Content-Type: application/json
+
+{
+  "name": "Ghost",
+  "email": "ghost@email.com"
+}
+
+###
+# Objetivo: Atualizar usuário com email inválido
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Wrong",
+  "email": "wrong-email"
+}
+
+###
+# Objetivo: Deletar usuário existente
 DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+# Objetivo: Deletar usuário inexistente
+DELETE {{UserManagementAPI_HostAddress}}/api/users/999
 Accept: application/json
